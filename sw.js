@@ -11,7 +11,7 @@ async function updateShell(){
  const res=await fetch(root,{cache:'no-cache'})
  if(res.ok&&res.headers.get('content-type')?.includes('text/html')&&!res.redirected){
    const text=await res.clone().text()
-   if(text.includes('name="lilt-build"')&&text.includes('</html>'))await store(shellKey,res)
+   if(text.includes('name="lilt-build" content="app1"')&&text.includes('</html>'))await store(shellKey,res)
  }
  return res
 }
@@ -23,7 +23,7 @@ async function getMedia(url){
  if(res)return res
  if(!loading.has(url)){
    const p=fetch(url,{credentials:'same-origin'}).then(async r=>{
-     if(r.ok&&/^(image|audio)\//i.test(r.headers.get('content-type')||''))await store(url,r)
+     if(r.ok&&/^(image|audio|application)\//i.test(r.headers.get('content-type')||''))await store(url,r)
      return r
    }).finally(()=>loading.delete(url))
    loading.set(url,p)
@@ -49,11 +49,13 @@ self.addEventListener('fetch',e=>{
  if(req.method!=='GET')return
  const url=new URL(req.url)
  if(url.origin!==self.location.origin)return
- if(req.mode==='navigate'&&[root,shellKey].includes(url.origin+url.pathname)&&!url.search){
+ if(req.mode==='navigate'&&[root,shellKey].includes(url.origin+url.pathname)){
     const fresh=updateShell()
     e.waitUntil(fresh.then(()=>null,()=>null))
     e.respondWith(read(shellKey).then(saved=>saved||fresh))
- }else if(req.url.startsWith(media)&&/\.(mp3|webp)$/.test(url.pathname)&&!url.search){
+ }else if((req.url.startsWith(media)&&/\.(mp3|webp)$/.test(url.pathname)||['manifest.webmanifest','lili180.png','lili192.png','lili512.png'].some(f=>root+f===req.url))&&!url.search){
     e.respondWith(mediaResponse(req))
  }
 })
+
+self.addEventListener('message',e=>{if(e.data==='lilt-check')e.ports[0]?.postMessage('app1')})
