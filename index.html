@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="media1/mark.webp"><link rel="apple-touch-icon" href="lili180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#542593"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Lilt"><meta name="referrer" content="no-referrer"><meta name="lilt-build" content="app1"><title>Lilt · 每日英语</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="media1/mark.webp"><link rel="apple-touch-icon" href="lili180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#542593"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Lilt"><meta name="referrer" content="no-referrer"><meta name="lilt-build" content="app2"><title>Lilt · 每日英语</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fff9f2;color:#211846;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}body:after{content:"";position:fixed;inset:0;background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIj48ZmlsdGVyIGlkPSJuIj48ZmVUdXJidWxlbmNlIGJhc2VGcmVxdWVuY3k9Ii41NCIgbnVtT2N0YXZlcz0iMyIgc3RpdGNoVGlsZXM9InN0aXRjaCIvPjwvZmlsdGVyPjxwYXRoIGZpbHRlcj0idXJsKCNuKSIgb3BhY2l0eT0iLjg1IiBkPSJNMCAwaDE2MHYxNjBIMHoiLz48L3N2Zz4NCg==);opacity:.16;pointer-events:none;mix-blend-mode:multiply;z-index:4}
 header,main{width:min(1120px,92%);margin:auto}header,nav,.row,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px}header{height:90px}
@@ -148,7 +148,20 @@ body.first.ready nav:not(.dock){display:none}body.first.ready .dock{display:flex
 #packPane .hello{display:flex;align-items:center;gap:12px}
 #packPane .hello .lili{width:70px}
 #packPane small{font-size:13px}
-</style><header><button class="logo" aria-label="Lilt · 认识莉莉，查看布贴" onclick="liliGuide()"><span class="lili pose0"></span>Lilt</button><nav><button onclick="visitHome()">今日学习</button><button onclick="openCatalog()">学习中心</button><button onclick="explore()">场景图鉴</button><button onclick="document.getElementById('library').scrollIntoView()">资料库</button><button onclick="exam()">选考指南</button></nav><button class="call" onclick="voice()"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M2 10v4m5-9v14M12 2v20m5-15v10m5-7v4"/></svg>语音对练</button></header><div id="packBar"><button onclick="openPack()" id="packStatus">桌面与离线学习</button></div>
+
+#packBar{display:flex;flex-wrap:wrap;justify-content:end;gap:6px}
+#wrongLink,#lessonBack,.goBack{background:#f4e4fe;color:#512382;font-weight:750;border-radius:24px;padding:7px 14px;font-size:14px;outline:1px dashed #c3a1da;outline-offset:-4px}
+#lessonBack{margin-right:auto}#packBar:has(#lessonBack:not([hidden])){position:sticky;top:4px;z-index:9;pointer-events:none}#packBar button{pointer-events:auto}#wrongLink{background:#ffe8c8;color:#6a3b22}
+.goBack{display:flex;margin:0 0 12px;min-height:36px}
+.cast{display:grid;gap:16px;margin:20px 0}
+.cast button{display:flex;flex-direction:column;padding:16px;font-size:20px}
+.cast small{font-size:14px}
+.myTurn{background:#ede4ff!important;box-shadow:inset 0 0 0 2px #b896eb}
+.prior{color:#594775;font-size:15px}
+#turnLabel{color:#592895}
+#play audio{max-width:100%}
+@media(max-width:380px){#packBar button{font-size:12px;padding:6px 10px}}
+</style><header><button class="logo" aria-label="Lilt · 认识莉莉，查看布贴" onclick="liliGuide()"><span class="lili pose0"></span>Lilt</button><nav><button onclick="visitHome()">今日学习</button><button onclick="openCatalog()">学习中心</button><button onclick="explore()">场景图鉴</button><button onclick="jump('library')">资料库</button><button onclick="exam()">选考指南</button></nav><button class="call" onclick="voice()"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M2 10v4m5-9v14M12 2v20m5-15v10m5-7v4"/></svg>语音对练</button></header><div id="packBar"><button id="lessonBack" onclick="restoreCourse()" hidden>‹ 返回</button><button id="wrongLink" onclick="mistakes()">错题本</button><button onclick="openPack()" id="packStatus">桌面与离线学习</button></div>
 <main id="app"><section class="safety"><h1>跟莉莉学英语</h1><h2>第一课 · 自我介绍</h2><p>Hello, my name is Alex.<br>你好，我叫 Alex。</p><p>I'm from China.<br>我来自中国。</p><p>Nice to meet you.<br>很高兴认识你。</p><hr><p>互动内容尚未加载，请使用 Safari 或 Chrome 打开当前网址，检查网络并允许网页运行脚本。</p></section></main><nav class="dock" aria-label="快捷学习"><button onclick="visitHome()"><span class="lili pose0"></span>今日</button><button onclick="review()"><svg viewBox="0 0 24 24"><path d="M4 4H20V20H4ZM4 10H20M11 10V20"/></svg>复习</button><button onclick="openCatalog()"><svg viewBox="0 0 24 24"><path d="M3 5Q7 3 12 6Q17 3 21 5V20Q17 18 12 21Q7 18 3 20ZM12 6V21"/></svg>课程</button><button onclick="profiles()"><svg viewBox="0 0 24 24"><path d="M5 6H20M5 12H20M5 18H20M2 6H2.1M2 12H2.1M2 18H2.1"/></svg>我的</button></nav><dialog id="box" onclose="if(!this.open)cleanup()"></dialog><script>
 const more=`电话预约;appointment|预约;book|预订;morning|早上;Friday|星期五;available|有空的;I'd like to book an appointment.|我想预约。;Is Friday morning available?|星期五早上有空吗？;See you on Friday.|星期五见。
 机场入境;passport|护照;visit|拜访;stay|停留;friend|朋友;month|月;Here's my passport.|这是我的护照。;I'm here to visit a friend.|我来探望一位朋友。;I'll stay for a month.|我会待一个月。
@@ -240,7 +253,7 @@ function downloads(){show('<h2>导出学习资料</h2><p>下载后用浏览器�
 </script><script>
 const reduced=()=>window.matchMedia?.('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('still')
 function animateEl(el,frames,ms=360){if(!reduced()&&el?.animate)el.animate(frames,{duration:ms,easing:'cubic-bezier(.2,.78,.23,1)'})}
-function jump(id){box.close();document.getElementById(id)?.scrollIntoView({behavior:reduced()?'instant':'smooth',block:'start'})}
+function jump(id){if(!lessonReturn){lessonReturn=bookmark();refreshTools();try{if(box.open&&history.state?.liltDialog)history.replaceState({liltLesson:true},'');else history.pushState({liltLesson:true},'')}catch{}}box.close();document.getElementById(id)?.scrollIntoView({behavior:reduced()?'instant':'smooth',block:'start'})}
 function motionMode(b){let off=document.documentElement.classList.toggle('still');b.textContent=off?'动效已关':'动效已开';b.setAttribute('aria-pressed',String(!off))}
 function rolling(a,b){return [...String(b).padStart(3,' ')].map((x,i)=>{let p=String(a).padStart(3,' ')[i];return p===x?'<span>'+x+'</span>':'<span><i>'+p+'</i><i>'+x+'</i></span>'}).join('')}
 let prev=0
@@ -295,21 +308,54 @@ const scenes=`拿错咖啡了|I think this one's yours.|这个应该是你的。
 面试之后|How did the interview go?|面试怎么样？|Better than I expected, actually.|其实比我预想的好。|What did they ask you about?|他们问了什么？|Mostly how I deal with tight deadlines.|主要问我怎么应对紧迫的截止日期。|Did you mention the launch last spring?|你提去年春天的发布会了吗？|I did. That's what got them interested.|提了，他们就是对此感兴趣。|That's what… · 强调真正起作用的因素。`.split('\n').map(x=>x.split('|'))
 let ep=0,lineNo=0,role=1,subs=0,clipUrl=null
 function studio(){
-show(`<small>Lilt Studio · 48 句对白</small><h2>美式短剧跟读</h2><p>原创情景对白，使用美式英语合成音。选一角接台词，或导入自己的片段练原声。</p><button class="soft" onclick="clipLab()">本地视频 · 片段循环</button>${scenes.map((s,i)=>`<button class="line" onclick="ep=${i};lineNo=0;subs=0;scene()">${data.episodes?.includes(i)?'✓ ':''}${i+1}　${s[0]}<br><small>${s[13].split(' · ')[0]}</small></button>`).join('')}<p>真实视频练习</p><a target="_blank" rel="noopener" href="https://learningenglish.voanews.com/p/5644.html">VOA 情景英语</a>　<a target="_blank" rel="noopener" href="https://learnenglish.britishcouncil.org/free-resources/speaking/a1">British Council 入门口语</a>`)
+show(`<small>Lilt Studio · 48 句对白</small><h2>美式短剧跟读</h2><p>原创情景对白，使用美式英语合成音。选一集，再选 Sam 或 Jamie。莉莉自动演另一角，轮到你时会停下来。</p><button class="soft" onclick="clipLab()">本地视频 · 片段循环</button>${scenes.map((s,i)=>`<button class="line" onclick="ep=${i};lineNo=0;subs=0;scene()">${data.episodes?.includes(i)?'✓ ':''}${i+1}　${s[0]}<br><small>${s[13].split(' · ')[0]}</small></button>`).join('')}<p>真实视频练习</p><a target="_blank" rel="noopener" href="https://learningenglish.voanews.com/p/5644.html">VOA 情景英语</a>　<a target="_blank" rel="noopener" href="https://learnenglish.britishcouncil.org/free-resources/speaking/a1">British Council 入门口语</a>`)
 }
+let acting=false,roleTake=0
 function scene(){
-let s=scenes[ep],my=role===lineNo%2
-show(`<small>第 ${ep+1} 集　·　${lineNo+1} / 6</small><h2>${s[0]}</h2><progress max="6" value="${lineNo+1}"></progress><div class="picks">${['Jamie','Sam'].map((t,i)=>`<button aria-pressed="${i===role}" onclick="role=${i};scene()">我演 ${t}</button>`).join('')}</div>
-<div class="study script"><small>${my?'轮到你了，试着接话':'对方的台词'} · ${lineNo%2?'Sam':'Jamie'}</small><div id="sub"></div><button class="soft" onclick="sayLine(1)">听台词</button><button onclick="sayLine(.63)">慢放</button></div>
-<div class="actions"><button id="subtitle" onclick="subs=(subs+1)%3;captions()">字幕</button><button onclick="track(700+ep*6+lineNo,false,'短剧');save();this.textContent='已收录'">加入错题</button></div>${recordUI}
-<div class="actions"><button onclick="studio()">选集</button>${lineNo?'<button onclick="lineNo--;scene()">上一句</button>':''}<button class="go" onclick="nextLine()">${lineNo===5?'完成本集':'下一句'}</button></div>`)
-captions()
+ acting=false;lineNo=0;roleTake=0
+ show(`<small>第 ${ep+1} 集 · 双人对戏</small><h2>${scenes[ep][0]}</h2><p>选好角色就开演。莉莉读另一位的台词，蓝紫色卡片出现时轮到你。</p><div class="cast"><button class="go" onclick="beginRole(1)">我演 Sam<small>莉莉先说 · 你接话</small></button><button class="soft" onclick="beginRole(0)">我演 Jamie<small>你先说 · 莉莉回应</small></button></div><p class="small">跟着剧本练习。可以录下自己的声音回听，也可以直接说完后点「我说完了」。</p>`, 'casting')
 }
+function beginRole(r){role=r;lineNo=0;roleTake=0;acting=true;stage()}
+function stage(){
+ const mine=lineNo%2===role,s=scenes[ep],names=['Jamie','Sam'],partner=names[1-role]
+ const before=lineNo&&subs!==2?'<p class="prior">'+names[1-lineNo%2]+'　'+s[lineNo*2-1]+'</p>':''
+ show(`<small>第 ${ep+1} 集 · ${lineNo+1} / 6　我演 ${names[role]}</small><h2>${s[0]}</h2><progress max="6" value="${lineNo+1}"></progress>
+ ${before}<div class="study script ${mine?'myTurn':''}"><b id="turnLabel" aria-live="polite">${mine?'轮到你了 · '+names[role]:'莉莉扮演 '+partner}</b><div id="sub"></div>
+ <button class="soft" onclick="roleVoice(.9)">${mine?'听示范':'重听这句'}</button><button onclick="roleVoice(.62)">慢放</button></div>
+ ${mine?recordUI:''}
+ <div class="actions"><button class="go" id="advanceRole" onclick="roleNext()">${mine?'我说完了，继续':'跳过对方台词'}</button></div>
+ <div class="actions"><button id="subtitle" onclick="subs=(subs+1)%3;captions();box.querySelector('.prior')?.remove()">字幕</button><button onclick="keepLine(this)">加入错题本</button></div>
+ <div class="actions"><button onclick="scene()">换角色</button>${lineNo?'<button onclick="lineNo--;stage()">上一句</button>':''}<button onclick="studio()">选集</button></div>`,'stage')
+ captions()
+ if(mine){$('mic').textContent='录下我的台词';if(lineNo===5)$('advanceRole').textContent='我说完了，完成本集'}
+ else roleVoice(.9)
+}
+function keepLine(b){track(700+ep*6+lineNo,false,'短剧');save();b.textContent='已加入错题本 ✓';b.disabled=true}
+function roleVoice(rate){
+ if(rec?.state==='recording')return notice('请先停止录音，再听示范。')
+ $('play')?.querySelector('audio')?.pause()
+ const mine=role===lineNo%2, label=$('turnLabel'),turn=lineNo
+ if(!mine)label.textContent='莉莉正在说 · '+(role?'Jamie':'Sam')
+ sayLine(rate)
+ function ended(){
+  if(!mine&&label===$('turnLabel')&&turn===lineNo&&box.open)roleNext()
+ }
+ const a=audioTrack||utter
+ if(a&&!mine)a.addEventListener(audioTrack?'ended':'end',ended,{once:true})
+ if(!mine&&audioTrack)audioTrack.addEventListener('error',()=>{if(label===$('turnLabel'))label.textContent='可点重听，或手动继续';utter?.addEventListener('end',ended,{once:true})},{once:true})
+}
+function roleNext(){
+ if(rec?.state==='recording'){record();return}
+ if(lineNo%2===role)roleTake|=1<<Math.floor(lineNo/2)
+ if(lineNo<5){lineNo++;stage();return}
+ acting=false
+ data.episodes=[...new Set([...(data.episodes||[]),ep])];save()
+ show(`<h2>这一集完成了</h2><p>你扮演了 ${role?'Sam':'Jamie'}，完成 ${[1,2,4].filter(i=>roleTake&i).length} 次接话。</p><p class="stamp">${scenes[ep][13]}</p><div class="actions"><button class="soft" onclick="subs=0;beginRole(1-role)">交换角色再演</button><button onclick="mistakes()">错题本</button><button class="go" onclick="studio()">选下一集</button></div>`,'stage')
+}
+
 function captions(){let s=scenes[ep];$('sub').innerHTML='<strong>'+(subs===2?'•••':s[1+lineNo*2])+'</strong><p>'+(subs===0?s[2+lineNo*2]:'')+'</p>';$('subtitle').textContent=['双语字幕','仅英文','隐藏字幕'][subs]+' ⟳'}
 function sayLine(rate){speak(scenes[ep][1+lineNo*2],rate,false,true)}
-function nextLine(){if(lineNo<5){lineNo++;scene();return}
-data.episodes=[...new Set([...(data.episodes||[]),ep])];save()
-show(`<h2>这一集学会了</h2><p class="stamp">${scenes[ep][13]}</p><div class="actions"><button class="soft" onclick="role=1-role;subs=2;lineNo=0;scene()">交换角色 · 盲听</button><button class="go" onclick="studio()">选下一集</button></div>`)}
+function nextLine(){roleNext()}
 function clipLab(){
 show(`<h2>原声片段跟读</h2><p>选择有权使用的视频。只在本机播放，不会上传。播放到目标位置时依次标记起点和终点。</p><input type="file" id="clipfile" accept="video/*" aria-label="选择本地视频"><video controls playsinline id="clip" style="width:100%;max-height:30vh"></video><div class="actions"><button class="soft" id="pointA">定起点</button><button class="soft" id="pointB">定终点</button><button id="loopClip">循环播放</button><button id="slowClip">0.75×</button></div><p id="clipMsg"></p>${recordUI}<button onclick="studio()">返回选集</button>`)
 let v=$('clip'),a=0,b=0,loop=false
@@ -391,7 +437,7 @@ function empty(){return {day:0,done:[],cards:{},history:[],ticks:[],date:-1}}
 let key='lilt1',slot=1,data,volatile=false,cache={},testAnswers=[],draftGoal=0,draftTime=1,draftTalk=0,heroIndex=0
 function getStore(k){try{return localStorage.getItem(k)??cache[k]}catch{return cache[k]}}
 function putStore(k,v){cache[k]=v;try{localStorage.setItem(k,v)}catch{volatile=true}}
-function loadSlot(i){
+function loadSlot(i){lessonReturn=null;
 stopVoice();activeGroup=0;slot=i;key=i===1?'lilt1':'liltUser'+i;putStore('activeLilt',String(i))
 data=empty()
 try{Object.assign(data,JSON.parse(getStore(key)||'{}'))}catch{}
@@ -399,12 +445,13 @@ testAnswers=[];heroIndex=0;draftGoal=data.goal||0;draftTime=data.time??1;draftTa
 dayPlan();render();home()
 }
 function persist(){putStore(key,JSON.stringify(data))}
-function save(){persist();render()}
-function validId(k){return Number.isInteger(k)&&((k>=0&&k<480)||(k>=500&&k<509)||(k>=600&&k<612)||(k>=700&&k<748)||(k>=800&&k<854))}
+function save(){keepView()}
+function validId(k){return Number.isInteger(k)&&((k>=0&&k<480)||(k>=500&&k<509)||(k>=510&&k<513)||(k>=600&&k<612)||(k>=700&&k<748)||(k>=800&&k<854))}
 function cardInfo(id){
 if(id>=800){let [,,en,zh,s,z]=propAt(id);return [en,zh+" · "+s+" "+z,"场景 · "+places[Math.floor((id-800)/3)].title]}
 if(id>=700){let x=id-700,s=scenes[Math.floor(x/6)],n=(x%6)*2;return [s[n+1],s[n+2],"短剧 · "+s[0]]}
 if(id>=600){let [t,a,b,h,s,z]=sounds[id-600];return [s,z+' · '+h,'发音 '+t]}
+if(id>=510){let [q,o,a,h]=trialQuestions[id-510];return [q,o[a]+' · '+h,'首页试做']}
 if(id>=500){let [g,q,opts,ans,h,s]=questions[id-500];return [s||q,opts[ans]+' · '+h,'测评 · '+g]}
 let lesson=lessons[Math.floor(id/8)]
 return [...lesson[1+id%8].split('|'),lesson[0]]
@@ -465,7 +512,7 @@ if(i===9)return prefs(true)
 let [g,q,opts,ans,h,s]=questions[i]
 show(`<small>起点测评 · ${i+1} / 9 · ${g}</small><h2>${q}</h2><progress max="9" value="${i+1}"></progress>${s?`<p><button class="go" onclick="speak(questions[${i}][5],1)">听题目</button></p><small>没法播放时可选「无法听音」，不计入总分。</small>`:''}<div class="answers">${opts.map((x,j)=>`<button onclick="answerLevel(${i},${j})">${'ABC'[j]}　${x}</button>`).join('')}</div><div class="actions">${i?'<button onclick="placement('+(i-1)+')">上一题</button>':''}<button onclick="answerLevel(${i},-1)">不确定</button>${s?'<button onclick="answerLevel('+i+',-2)">无法听音</button>':''}</div>`)
 }
-function answerLevel(i,j){testAnswers[i]=j;placement(i+1)}
+function answerLevel(i,j){if(j!==-2&&j!==questions[i][3]&&testAnswers[i]!==j){track(500+i,false,'起点测评');refreshTools()}testAnswers[i]=j;placement(i+1)}
 function prefs(measure=false){
 if(!measure){draftGoal=data.goal||0;draftTalk=data.talk||0;draftTime=data.time??1}
 show(`<small>${measure?'最后一步 · 定制学习计划':'调整每日计划'}</small><h2>你的英语怎么用？</h2>${[['开口时的感受',['需要示范','能说短句','可以聊天'],draftTalk],['当前最想练',goals,draftGoal],['每天留给英语',minutes.map(m=>m+' 分钟'),draftTime]].map(([t,opts,sel],i)=>`<p>${t}</p><div class="picks">${opts.map((o,j)=>`<button aria-pressed="${sel===j}" onclick="pickPref(this,${i},${j})">${o}</button>`).join('')}</div>`).join('')}<div class="actions"><button class="go" onclick="finishLevel(${measure})">生成今日计划</button></div>`)
@@ -475,7 +522,7 @@ function finishLevel(measure){
 if(!measure&&!data.scores)testAnswers=[]
 if(measure||!data.scores){
 let scores=[0,0,0],max=[0,0,0]
-questions.forEach((q,i)=>{if(testAnswers[i]===-2||testAnswers[i]===undefined)return;let ok=testAnswers[i]===q[3];max[i%3]++;if(ok)scores[i%3]++;else track(500+i,false,'起点测评')})
+questions.forEach((q,i)=>{if(testAnswers[i]===-2||testAnswers[i]===undefined)return;let ok=testAnswers[i]===q[3];max[i%3]++;if(ok)scores[i%3]++})
 data.scores=scores;data.max=max;let pct=scores.reduce((a,b)=>a+b,0)/Math.max(1,max.reduce((a,b)=>a+b,0));data.level=pct<.45?0:pct<.8?1:2
 }
 Object.assign(data,{goal:draftGoal,time:draftTime,talk:draftTalk});dayPlan(true);save();results()
@@ -488,7 +535,7 @@ function profiles(){show(`<div class="hello">${liliPose(0)}<h2>我的学习</h2>
 let reviewQueue=[],reviewPos=0,reviewType=false
 function mistakes(all=false){
 let ids=all?Object.keys(data.cards).map(Number).filter(k=>data.cards[k].bad):listDue(true)
-show(`<small>错题本 · ${ids.length+showExamNotes().length} 条</small><h2>${all?'全部记录':'还需要练习'}</h2><p>答错或选择「还要练」会收进这里。分三天成功回忆后移入历史。</p><div class="actions">${ids.length?`<button class="go" onclick="review(true,${all})">开始纠错</button>`:''}<button class="soft" onclick="mistakes(${!all})">${all?'只看未掌握':'查看全部'}</button></div>${showExamNotes().join("")}${ids.map(k=>`<button class="line" onclick="singleReview(${k})">${cardInfo(k)[0]}<br><small>${data.cards[k].source} · ${data.cards[k].bad} 次 · ${data.cards[k].step>=3?'已掌握':nextDate(k)}</small></button>`).join('')||'<p>答题或跟读时，遇到不会的内容可以标为稍后复习。</p>'}`)
+show(`<small>错题本 · ${ids.length+showExamNotes().length} 条</small><h2>${all?'全部记录':'还需要练习'}</h2><p>答错或选择「还要练」会收进这里。分三天成功回忆后移入历史。</p><div class="actions">${ids.length?`<button class="go" onclick="review(true,${all})">开始纠错</button>`:''}<button class="soft" onclick="mistakes(${!all})">${all?'只看未掌握':'查看全部'}</button></div>${showExamNotes().join("")}${ids.map(k=>`<button class="line" onclick="singleReview(${k})">${cardInfo(k)[0]}<br><small>${data.cards[k].source} · ${data.cards[k].bad} 次 · ${data.cards[k].step>=3?'已掌握':nextDate(k)}</small></button>`).join('')||'<p>还没有词句错题。试做题、起点测评和听力小测答错会自动收录，短剧里也能手动加入。</p>'}`)
 }
 function nextDate(k){let days=data.cards[k].due-dateNum();return days<=0?'今天复习':days+' 天后复习'}
 function singleReview(k){reviewQueue=[k];reviewPos=0;reviewType=true;reviewOne()}
@@ -505,8 +552,8 @@ reviewOne()
 function reviewOne(){
 let id=reviewQueue[reviewPos]
 if(id===undefined){save();return show(`<h2>本轮复习完成</h2><p>今天还剩 ${listDue().length} 条到期内容。答对的卡片已安排下次复习。</p><div class="actions"><button class="soft" onclick="home()">回到首页</button>${listDue().length?'<button class="go" onclick="review()">继续复习</button>':''}</div>`)}
-let [en,zh,t]=cardInfo(id),q=id>=500&&id<509?questions[id-500]:null
-show(`<small>${reviewType?'错题重练':'间隔复习'} · ${reviewPos+1} / ${reviewQueue.length}　${t}</small><h2>${q?q[1]:zh.split(' · ')[0]}</h2>${q?`${q[5]?'<button class="soft" onclick="speak(questions['+(id-500)+'][5])">听题</button>':''}<div class="answers">${q[2].map((x,i)=>`<button onclick="assessReview(${i===q[3]})">${x}</button>`).join('')}</div>`:`<p>试着用英语说出来，再核对原句。</p><button class="soft" onclick="speak(cardInfo(${id})[0])">听提示</button><button class="go" onclick="revealReview()">核对答案</button>`}<div id="recall"></div>`)
+let [en,zh,t]=cardInfo(id),q=id>=500&&id<509?questions[id-500]:id>=510&&id<=512?['试做',...trialQuestions[id-510],id===512?'A small coffee, please.':null]:null
+show(`<small>${reviewType?'错题重练':'间隔复习'} · ${reviewPos+1} / ${reviewQueue.length}　${t}</small><h2>${q?q[1]:zh.split(' · ')[0]}</h2>${q?`${q[5]?'<button class="soft" onclick="speak('+(id===512?'lessons[1][6].split(&quot;|&quot;)[0]':'questions['+(id-500)+'][5]')+')">听题</button>':''}<div class="answers">${q[2].map((x,i)=>`<button onclick="assessReview(${i===q[3]})">${x}</button>`).join('')}</div>`:`<p>试着用英语说出来，再核对原句。</p><button class="soft" onclick="speak(cardInfo(${id})[0])">听提示</button><button class="go" onclick="revealReview()">核对答案</button>`}<div id="recall"></div>`)
 }
 function revealReview(){let id=reviewQueue[reviewPos];$('recall').innerHTML=`<p class="question">${cardInfo(id)[0]}</p><div class="actions"><button onclick="assessReview(false)">还没记住</button><button class="go" onclick="assessReview(true)">记住了</button></div>`}
 function assessReview(pass){
@@ -577,7 +624,7 @@ ${shelf()}<div class="row section" id="schedule"><h2>全部 60 课</h2><button o
 ${['日常起步','生活与学习','新西兰生活','工作与学业','学术与考试'].map((t,j)=>{let lo=[0,14,28,40,48][j],hi=[14,28,40,48,60][j];return `<details class="course" ${lo<=d&&d<hi?'open':''}><summary>${t}　<small>${lo+1} – ${hi} 课</small></summary><div class="panel">${lessons.map(([t],i)=>i>=lo&&i<hi?`<button class="${d===i?'chosen':''}" onclick="choose(${i})"><small>${count(0,8,i)===8?'✓ ':''}第 ${i+1} 课</small>${t}</button>`:'').join('')}</div></details>`}).join('')}`
 let inRoom=!newbie||data.visiting;if(inRoom)hero=mapHero(d);
 $('app').innerHTML=hero+(volatile?'<p class="warning">浏览器禁止存储，关闭前请复制进度码。</p>':'')+(newbie?quickMenu():daily+quickMenu())+sceneStrip()+shared+(newbie?startCard:'')+label+`<footer class="small"><button class="soft" onclick="exam()">雅思还是 PTE？查看指南</button><p>记录仅存此浏览器 · 录音仅供当次回听</p></footer>`
-bindBanner();threadProgress();prepareRoom(inRoom?whereNow():16)
+refreshTools();bindBanner();threadProgress();prepareRoom(inRoom?whereNow():16)
 }
 let swallow=false
 function bindBanner(){
@@ -613,14 +660,15 @@ b.classList.remove('field','classroom','hop')
 b.classList.add(next)
 animateEl(b.querySelector('.art'),[{opacity:.4,transform:'translateX(14px) scale(1.02)'},{opacity:1,transform:'none'}],460)
 }
-function demoQuestion(i){
-let [prompt,opts,correct,reason]=[
+const trialQuestions=[
 ['Which word means 朋友？',['coffee','friend','water'],1,'friend 是朋友。She is my friend. 她是我的朋友。'],
 ['I ___ from China.',['am','is','are'],0,'主语是 I 时搭配 am。口语中常缩写成 I’m。'],
 ['听一听，对方想要什么？',['一杯茶','一瓶水','一小杯咖啡'],2,'A small coffee, please. 请给我一小杯咖啡。']
-][i]
+]
+function demoQuestion(i){
+let [prompt,opts,correct,reason]=trialQuestions[i]
 show(`<small>试一试 · ${groups[i]}</small><h2>${prompt}</h2>${i===2?'<p><button class="go" onclick="speak(lessons[1][6].split(\'|\')[0])">听题</button></p>':''}<div class="answers" id="example">${opts.map(x=>'<button>'+x+'</button>').join('')}</div><p id="why"></p><button class="soft" onclick="placement()">正式测评</button>`)
-Array.from($('example').children).forEach((b,j)=>b.onclick=()=>{$('why').textContent=(j===correct?'答对了！':'再看一眼。')+reason;if(j===correct)celebrate($('why'))})
+Array.from($('example').children).forEach((b,j)=>b.onclick=()=>{$('why').textContent=(j===correct?'答对了！':'再看一眼。')+reason;if(j===correct)celebrate($('why'));else{track(510+i,false,'首页试做');save();$('why').insertAdjacentHTML('beforeend','<br><button class="soft" onclick="mistakes()">已加入错题本 · 查看</button>')}})
 }
 
 </script><script>
@@ -743,10 +791,10 @@ const $=id=>document.getElementById(id),box=$('box')
 let rec,stream,url,session=0
 function has(i,d=data.day){return data.done.includes(d*8+i)}
 function count(a=0,b=8,d=data.day){return Array.from({length:b-a},(_,j)=>has(a+j,d)).filter(Boolean).length}
-function home(){box.close();scrollTo(0,0)}
-function choose(i){stopVoice();heroIndex=0;data.visiting=true;data.day=i;save();home()}
+function home(){if(box.open){box.close();locate(originY)}}
+function choose(i){visitLesson(i)}
 function cleanup(){clearClip();session++;stopVoice();if(rec?.state==='recording')rec.stop();stream?.getTracks().forEach(t=>t.stop());if(url)URL.revokeObjectURL(url);url=null}
-function show(html){cleanup();box.innerHTML='<button class="close" aria-label="关闭" onclick="box.close()">×</button>'+html;if(!box.open)box.showModal();box.scrollTop=0;threadProgress();rubSetup();welcomeLili();if(html.includes('本课完成！')&&box.querySelector){let h=box.querySelector('h2');h.className='stamp';celebrate(h)}}
+function rawShow(html){cleanup();box.innerHTML='<button class="close" aria-label="关闭" onclick="box.close()">×</button>'+html;if(!box.open)box.showModal();box.scrollTop=0;threadProgress();rubSetup();welcomeLili();if(html.includes('本课完成！')&&box.querySelector){let h=box.querySelector('h2');h.className='stamp';celebrate(h)}}
 function start(){let i=Array.from({length:8},(_,j)=>j).find(j=>!has(j));study(i??0,true)}
 const recordUI='<div class="actions"><button class="soft" id="mic" onclick="record()">录音跟读</button></div><div id="play"></div>'
 async function record(){
@@ -759,7 +807,7 @@ function study(i,all=false){
 let [en,cn]=lessons[data.day][i+1].split('|'),word=i<5
 show(`<small>第 ${data.day+1} 课 · ${lessons[data.day][0]}</small><h2>${word?'背单词':'练口语'}　${word?i+1:i-4} / ${word?5:3}</h2><progress value="${word?i+1:i-4}" max="${word?5:3}"></progress>
 <div class="study"><strong id="en">${en}</strong><button class="soft" onclick="speak($('en').textContent)">听发音</button><button onclick="speak($('en').textContent,.55)">慢速</button><p>${word?`<button class="rub" aria-label="揉开或点按查看释义" onclick="unwrap(this)"><span>${cn}</span><canvas aria-hidden="true"></canvas><i>揉一揉 · 翻开释义</i></button>`:cn}</p></div>${word?'':recordUI}
-<div class="actions">${i>0&&(i!==5||all)?`<button onclick="study(${i-1},${all})">上一个</button>`:''}<button onclick="next(${i},false,${all})">稍后复习</button><button class="go" onclick="next(${i},true,${all})">${word?'记住了':'已跟读'}</button></div>`)
+<div class="actions">${i>0&&(i!==5||all)?`<button onclick="study(${i-1},${all})">上一个</button>`:''}<button onclick="next(${i},false,${all})">加入错题本</button><button class="go" onclick="next(${i},true,${all})">${word?'记住了':'已跟读'}</button></div>`)
 }
 function next(i,ok,all){
 let id=data.day*8+i;track(id,ok,i<5?"单词":"跟读");data.done=data.done.filter(v=>v!==id);if(ok)data.done.push(id);save()
@@ -794,7 +842,7 @@ Array.from($('answers').children).forEach((b,j)=>b.onclick=()=>{
 const right=choices[j]===i
 track(data.day*8+i,right,"听力小测");if(right)score++;if(n===4&&data.day===data.recommended)mark("quiz");save()
 $('answers').innerHTML=''
-$('reply').innerHTML=`<p>${right?'答对了！':'再听一次吧。'} ${a[i].join(' · ')}</p><button class="go" onclick="quiz(${n+1})">${n===4?'查看结果':'下一题'}</button>`;if(right){$('reply').insertAdjacentHTML("afterbegin",liliPose(2));celebrate($('reply'))}})
+$('reply').innerHTML=`<p>${right?'答对了！':'再听一次吧。'} ${a[i].join(' · ')}</p><button class="go" onclick="quiz(${n+1})">${n===4?'查看结果':'下一题'}</button>`;if(!right)$('reply').insertAdjacentHTML('beforeend','<button class="soft" onclick="mistakes()">已加入错题本 · 重练</button>');if(right){$('reply').insertAdjacentHTML("afterbegin",liliPose(2));celebrate($('reply'))}})
 }
 
 function reviewLast(){
@@ -953,7 +1001,7 @@ let [x,y,en,zh,s,z]=propAt(id),seen=data.found||[]
 if(!seen.includes(id)){data.found=[...seen,id];persist();b.classList.add('seen');b.firstElementChild.textContent='✓';celebrate(b)}
 document.querySelectorAll('.spot').forEach(el=>el.classList.toggle('current',el===b))
 $('tally').textContent='已发现 '+data.found.filter(k=>Math.floor((k-800)/3)===Math.floor((id-800)/3)).length+' / 3'
-$('vocab').innerHTML=`<div class="row"><button class="hearWord" onclick="speak(propAt(${id})[2])">♪ ${en} <small>${zh}</small></button><button class="saveWord" onclick="track(${id},false,'场景点读');this.textContent='已收录';this.disabled=true">加错题</button></div><button class="hearLine" onclick="speak(propAt(${id})[4])">${s} ♪</button><p>${z}</p>`
+$('vocab').innerHTML=`<div class="row"><button class="hearWord" onclick="speak(propAt(${id})[2])">♪ ${en} <small>${zh}</small></button><button class="saveWord" onclick="track(${id},false,'场景点读');refreshTools();this.textContent='已收录';this.disabled=true;this.disabled=true">加错题</button></div><button class="hearLine" onclick="speak(propAt(${id})[4])">${s} ♪</button><p>${z}</p>`
 animateEl($('vocab'),[{opacity:.3,transform:'translateY(6px)'},{opacity:1,transform:'none'}])
 if($('sceneShelf'))$('sceneShelf').innerHTML=shelfContent();playClip(en,.9,false,false,s)
 }
@@ -998,13 +1046,105 @@ function visitHome(){
 stopVoice()
 if(data.scores)data.day=data.recommended
 else{data.visiting=false;data.day=0}
-activeGroup=0;heroIndex=0;save();home()
+lessonReturn=null;activeGroup=0;heroIndex=0;persist();render();home();locate(0)
 }
 function learnPortal(){
 return `<div class="access">${[['全部课程','60 课',"jump('schedule')",'book'],['短剧跟读','8 集','studio()','film'],['发音训练','12 组','soundMenu()','ear'],['备考资料','雅思 · PTE',"jump('library')",'exam']].map(([name,desc,fn,id])=>`<button onclick="${fn}"><span class="softIcon ${id}"></span><span>${name}<small>${desc}</small></span></button>`).join('')}</div>`
 }
 
 </script><script>
+let trail=[],panel='',originY=0,lessonReturn=null,popClose=false
+function locate(y){window.scrollTo({top:y,left:0,behavior:'instant'})}
+function keepView(){
+ const y=scrollY,open=[...document.querySelectorAll('main details')].map(x=>x.open)
+ const strip=document.querySelector('main .strip')?.scrollLeft
+ persist();render()
+ document.querySelectorAll('main details').forEach((x,i)=>{if(i<open.length)x.open=open[i]})
+ if(strip&&document.querySelector('main .strip'))document.querySelector('main .strip').scrollLeft=strip
+ locate(y)
+}
+function bookmark(){
+ const y=scrollY
+ return {day:data.day,visiting:data.visiting,group:activeGroup,slot,y,open:[...document.querySelectorAll('main details')].map(x=>x.open),left:document.querySelector('.strip')?.scrollLeft}
+}
+function restoreCourse(fromBrowser=false){
+ const p=lessonReturn
+ if(!p||slot!==p.slot)return
+ lessonReturn=null;stopVoice();data.day=p.day;data.visiting=p.visiting;activeGroup=p.group;heroIndex=0;persist();render()
+ document.querySelectorAll('main details').forEach((d,i)=>d.open=!!p.open[i])
+ if(document.querySelector('.strip'))document.querySelector('.strip').scrollLeft=p.left||0
+ locate(p.y);if(!fromBrowser&&history.state?.liltLesson)history.back()
+}
+function visitLesson(i){
+ if(!lessonReturn){
+   lessonReturn=bookmark()
+   try{
+     if(box.open&&history.state?.liltDialog)history.replaceState({liltLesson:true},'')
+     else history.pushState({liltLesson:true},'')
+   }catch{}
+ }
+ stopVoice();heroIndex=0;data.visiting=true;data.day=i;persist();render()
+ if(box.open)box.close()
+ locate(Math.max(0,$('packBar').getBoundingClientRect().top+scrollY-8))
+}
+function refreshTools(){
+ $('lessonBack').hidden=!lessonReturn||lessonReturn.slot!==slot
+ $('lessonBack').style.display=$('lessonBack').hidden?'none':'inline-flex'
+ $('wrongLink').textContent='错题本 '+(listDue(true).length+showExamNotes().length)
+}
+function show(html,kind=''){
+ const group=kind||(/美式短剧跟读<\/h2>/.test(html)?'episodes':/起点测评 ·|最后一步 · 定制/.test(html)?'placement':/错题本 ·/.test(html)?'mistakes':/听力小测 ·|答对了 .*\/ 5 题/.test(html)?'quiz':/错题重练 ·|间隔复习 ·|回忆成功 ·|再练一次 ·|本轮复习完成/.test(html)?'review':/id="en"/.test(html)?'study':'')
+ const existing=box.open
+ if(!existing){
+   originY=scrollY;trail=[]
+   if(!history.state?.liltDialog)try{history.pushState({liltDialog:true},'')}catch{}
+ }else if(group==='episodes'&&trail.some(t=>t.panel==='episodes')){
+   while(trail.length&&trail.at(-1).panel!=='episodes')trail.pop()
+   return panelBack()
+ }else if(group==='casting'&&panel==='stage'&&trail.at(-1)?.panel==='casting'){
+   return panelBack()
+ }else if(!group||panel!==group){
+   const top=box.scrollTop
+   cleanup()
+   const nodes=[...box.childNodes]
+   for(const el of nodes)el.remove()
+   trail.push({nodes,top,panel,reviewQueue,reviewPos,reviewType,soundCorrect,ep,lineNo,role,subs,roleTake,order,score})
+   if(trail.length>18)trail.shift()
+ }
+ panel=group
+ rawShow(html)
+ box.insertAdjacentHTML('afterbegin','<button class="goBack" onclick="panelBack()">‹ 返回</button>')
+ if(existing)locate(originY)
+}
+function panelBack(){
+ if(!trail.length){box.close();locate(originY);return}
+ cleanup()
+ const p=trail.pop()
+ ;({panel,reviewQueue,reviewPos,reviewType,soundCorrect,ep,lineNo,role,subs,roleTake,order,score}=p)
+ box.replaceChildren(...p.nodes)
+ if(panel==='mistakes'){mistakes(!!box.querySelector('h2')?.textContent.includes('全部记录'))}
+ if($('play'))$('play').replaceChildren()
+ if($('mic')){$('mic').disabled=false;$('mic').textContent='录音跟读'}
+ box.scrollTop=p.top;locate(originY)
+}
+function armBack(){
+ if('scrollRestoration' in history)history.scrollRestoration='manual'
+ box.addEventListener('cancel',e=>{e.preventDefault();panelBack()})
+ box.addEventListener('close',()=>{
+   if(box.open)return
+   trail=[];panel=''
+   if(history.state?.liltDialog&&!popClose)history.back()
+   popClose=false
+ })
+ window.addEventListener('popstate',()=>{
+   if(box.open){
+    if(trail.length){panelBack();history.pushState({liltDialog:true},'')}
+    else{popClose=true;panelBack()}
+   }else if(lessonReturn&&!history.state?.liltLesson)restoreCourse(true)
+ })
+}
+
+armBack();
 function boot(){
 let s=Number(getStore('activeLilt'))
 loadSlot([1,2,3,4].includes(s)?s:1)
@@ -1075,7 +1215,7 @@ async function ready(){
      const ok=await new Promise(resolve=>{
        const pipe=new MessageChannel()
        const stop=setTimeout(()=>{pipe.port1.close();resolve(false)},350)
-       pipe.port1.onmessage=e=>{clearTimeout(stop);pipe.port1.close();resolve(e.data==='app1')}
+       pipe.port1.onmessage=e=>{clearTimeout(stop);pipe.port1.close();resolve(e.data==='app2')}
        sw.controller.postMessage('lilt-check',[pipe.port2])
      })
      if(ok)return
@@ -1090,11 +1230,11 @@ async function download(){
    await ready()
    const c=await caches.open('lilt-speed-v1')
    const shell=url('index.html')
-   async function hasHome(){const r=await c.match(shell);if(!r)return false;const h=await r.text();return h.includes('content="app1"')&&h.trim().endsWith('</html>')&&h.length>180000}
+   async function hasHome(){const r=await c.match(shell);if(!r)return false;const h=await r.text();return h.includes('content="app2"')&&h.trim().endsWith('</html>')&&h.length>180000}
    if(!await hasHome()){
      const page=await get('index.html')
      const text=await page.clone().text()
-     if(!text.includes('content="app1"')||!text.trim().endsWith('</html>')||text.length<180000)throw Error('shell')
+     if(!text.includes('content="app2"')||!text.trim().endsWith('</html>')||text.length<180000)throw Error('shell')
      await c.put(shell,page)
    }
    let i=0,full=false
