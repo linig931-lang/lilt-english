@@ -8,10 +8,10 @@ async function store(url,res){
  try{await (await caches.open(version)).put(url,res.clone())}catch{}
 }
 async function updateShell(){
- const res=await fetch(root,{cache:'no-cache'})
+ const res=await fetch(root,{cache:'reload'})
  if(res.ok&&res.headers.get('content-type')?.includes('text/html')&&!res.redirected){
    const text=await res.clone().text()
-   if(text.includes('name="lilt-build" content="app3"')&&text.includes('</html>'))await store(shellKey,res)
+   if(text.includes('name="lilt-build"')&&text.trim().endsWith('</html>'))await store(shellKey,res);else throw Error('Incomplete page')
  }
  return res
 }
@@ -49,13 +49,18 @@ self.addEventListener('fetch',e=>{
  if(req.method!=='GET')return
  const url=new URL(req.url)
  if(url.origin!==self.location.origin)return
- if(req.mode==='navigate'&&[root,shellKey].includes(url.origin+url.pathname)){
+ if(req.mode==='navigate'&&[root,shellKey,root+"app.html"].includes(url.origin+url.pathname)){
     const fresh=updateShell()
     e.waitUntil(fresh.then(()=>null,()=>null))
-    e.respondWith(read(shellKey).then(saved=>saved||fresh))
+    e.respondWith(read(shellKey).then(async saved=>{
+      if(!saved)return fresh
+      if((await saved.clone().text()).includes('content="app4"')&&url.pathname.endsWith('/app.html'))return saved
+      if(self.navigator?.onLine===false)return saved
+      return Promise.race([fresh.then(r=>r.ok?r:saved,()=>saved),new Promise(resolve=>setTimeout(()=>resolve(saved),900))])
+    }))
  }else if((req.url.startsWith(media)&&/\.(mp3|webp)$/.test(url.pathname)||['manifest.webmanifest','lili180.png','lili192.png','lili512.png'].some(f=>root+f===req.url))&&!url.search){
     e.respondWith(mediaResponse(req))
  }
 })
 
-self.addEventListener('message',e=>{if(e.data==='lilt-check')e.ports[0]?.postMessage('app3')})
+self.addEventListener('message',e=>{if(e.data==='lilt-check')e.ports[0]?.postMessage('app4')})
