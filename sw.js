@@ -11,7 +11,7 @@ async function updateShell(){
  const res=await fetch(root,{cache:'no-cache'})
  if(res.ok&&res.headers.get('content-type')?.includes('text/html')&&!res.redirected){
    const text=await res.clone().text()
-   if(text.includes('name="lilt-build" content="app2"')&&text.includes('</html>'))await store(shellKey,res)
+   if(text.includes('name="lilt-build" content="app3"')&&text.includes('</html>'))await store(shellKey,res)
  }
  return res
 }
@@ -58,4 +58,4 @@ self.addEventListener('fetch',e=>{
  }
 })
 
-self.addEventListener('message',e=>{if(e.data==='lilt-check')e.ports[0]?.postMessage('app2')})
+self.addEventListener('message',e=>{if(e.data==='lilt-check')e.ports[0]?.postMessage('app3')})

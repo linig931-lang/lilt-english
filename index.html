@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="media1/mark.webp"><link rel="apple-touch-icon" href="lili180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#542593"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Lilt"><meta name="referrer" content="no-referrer"><meta name="lilt-build" content="app2"><title>Lilt · 每日英语</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="media1/mark.webp"><link rel="apple-touch-icon" href="lili180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#542593"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Lilt"><meta name="referrer" content="no-referrer"><meta name="lilt-build" content="app3"><title>Lilt · 每日英语</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fff9f2;color:#211846;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}body:after{content:"";position:fixed;inset:0;background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIj48ZmlsdGVyIGlkPSJuIj48ZmVUdXJidWxlbmNlIGJhc2VGcmVxdWVuY3k9Ii41NCIgbnVtT2N0YXZlcz0iMyIgc3RpdGNoVGlsZXM9InN0aXRjaCIvPjwvZmlsdGVyPjxwYXRoIGZpbHRlcj0idXJsKCNuKSIgb3BhY2l0eT0iLjg1IiBkPSJNMCAwaDE2MHYxNjBIMHoiLz48L3N2Zz4NCg==);opacity:.16;pointer-events:none;mix-blend-mode:multiply;z-index:4}
 header,main{width:min(1120px,92%);margin:auto}header,nav,.row,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px}header{height:90px}
@@ -161,6 +161,24 @@ body.first.ready nav:not(.dock){display:none}body.first.ready .dock{display:flex
 #turnLabel{color:#592895}
 #play audio{max-width:100%}
 @media(max-width:380px){#packBar button{font-size:12px;padding:6px 10px}}
+#box>.dock{display:none!important}
+@media(max-width:900px),(hover:none) and (pointer:coarse){
+ html:has(#box[open]),body:has(#box[open]){overflow:hidden;overscroll-behavior:none}
+ #box[open]{position:fixed;inset:0;margin:0;width:100%;max-width:none;height:100vh;height:100dvh;max-height:none;box-sizing:border-box;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;border:none;border-radius:0;box-shadow:none;animation:none;transform:none;padding:calc(16px + env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) calc(106px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));background-color:#fff8f6}
+ #box[open]::before{display:none;content:none}
+ #box::backdrop{background:#fff8f6;backdrop-filter:none}
+ #box[open]>.close{top:calc(12px + env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));width:44px;height:44px}
+ #box[open]>.dock{display:flex!important;position:fixed;bottom:max(10px,env(safe-area-inset-bottom));width:min(94%,540px);left:0;right:0;margin:auto;justify-content:space-around;border-radius:28px;z-index:10;background:#fffaf6 url(media1/felt.webp) center/440px;background-blend-mode:soft-light;box-shadow:0 3px #d5a6b6,0 6px 24px #37174922;padding:5px}
+ #box .dock button{font-size:13px;flex-direction:column;gap:2px;padding:6px 13px;min-width:0;background:transparent;border-radius:22px}
+ #box .dock svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+ #box .dock button[aria-current]{background:#f9dcee;color:#57269a}
+ #box .hello+.soft{margin:5px 6px 5px 0}
+ #box .picks{flex-wrap:wrap}
+ #box .picks button{min-height:44px;flex:1 1 68px}
+ #box .goBack{min-height:42px}
+ #box .hello{margin:12px 0 18px}
+ #box textarea{font-size:16px}
+}
 </style><header><button class="logo" aria-label="Lilt · 认识莉莉，查看布贴" onclick="liliGuide()"><span class="lili pose0"></span>Lilt</button><nav><button onclick="visitHome()">今日学习</button><button onclick="openCatalog()">学习中心</button><button onclick="explore()">场景图鉴</button><button onclick="jump('library')">资料库</button><button onclick="exam()">选考指南</button></nav><button class="call" onclick="voice()"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M2 10v4m5-9v14M12 2v20m5-15v10m5-7v4"/></svg>语音对练</button></header><div id="packBar"><button id="lessonBack" onclick="restoreCourse()" hidden>‹ 返回</button><button id="wrongLink" onclick="mistakes()">错题本</button><button onclick="openPack()" id="packStatus">桌面与离线学习</button></div>
 <main id="app"><section class="safety"><h1>跟莉莉学英语</h1><h2>第一课 · 自我介绍</h2><p>Hello, my name is Alex.<br>你好，我叫 Alex。</p><p>I'm from China.<br>我来自中国。</p><p>Nice to meet you.<br>很高兴认识你。</p><hr><p>互动内容尚未加载，请使用 Safari 或 Chrome 打开当前网址，检查网络并允许网页运行脚本。</p></section></main><nav class="dock" aria-label="快捷学习"><button onclick="visitHome()"><span class="lili pose0"></span>今日</button><button onclick="review()"><svg viewBox="0 0 24 24"><path d="M4 4H20V20H4ZM4 10H20M11 10V20"/></svg>复习</button><button onclick="openCatalog()"><svg viewBox="0 0 24 24"><path d="M3 5Q7 3 12 6Q17 3 21 5V20Q17 18 12 21Q7 18 3 20ZM12 6V21"/></svg>课程</button><button onclick="profiles()"><svg viewBox="0 0 24 24"><path d="M5 6H20M5 12H20M5 18H20M2 6H2.1M2 12H2.1M2 18H2.1"/></svg>我的</button></nav><dialog id="box" onclose="if(!this.open)cleanup()"></dialog><script>
 const more=`电话预约;appointment|预约;book|预订;morning|早上;Friday|星期五;available|有空的;I'd like to book an appointment.|我想预约。;Is Friday morning available?|星期五早上有空吗？;See you on Friday.|星期五见。
@@ -589,8 +607,8 @@ if(x.scores){
 for(let k of ['scores','max'])if(!Array.isArray(x[k])||x[k].length!==3||!x[k].every(n=>between(n,3)))throw Error()
 for(let k of ['level','time','goal','talk'])if(!between(x[k],k==='goal'?3:2))throw Error()
 for(let k of ['level','time','goal','talk','scores','max'])d[k]=x[k]
-for(let [k,c] of Object.entries(x.cards||{})){if(!validId(+k)||String(+k)!==k||!between(c.step,5)||!between(c.due,99999)||!between(c.last,99999)||!between(c.bad,99999))throw Error();if(!d.cards[k]||d.cards[k].last<=c.last)d.cards[k]={step:c.step,due:c.due,bad:c.bad,last:c.last,source:'转移记录'}}
 }
+for(let [k,c] of Object.entries(x.cards||{})){if(!validId(+k)||String(+k)!==k||!between(c.step,5)||!between(c.due,99999)||!between(c.last,99999)||!between(c.bad,99999))throw Error();if(!d.cards[k]||d.cards[k].last<=c.last)d.cards[k]={step:c.step,due:c.due,bad:c.bad,last:c.last,source:'转移记录'}}
 if(Array.isArray(x.episodes))d.episodes=[...new Set([...(d.episodes||[]),...x.episodes.filter(i=>between(i,7))])];if(x.examNotes){d.examNotes={...data.examNotes};for(let [k,v] of Object.entries(x.examNotes))if(/^exam[01]-(?:[0-9]|1[01])$/.test(k)&&typeof v==='boolean')d.examNotes[k]=v}if(Array.isArray(x.found))d.found=[...new Set([...(d.found||[]),...x.found.filter(id=>validId(id)&&id>=800)])];if(Array.isArray(x.favs))d.favs=[...new Set([...(d.favs||[]),...x.favs.filter(id=>validId(id)&&id<480&&id%8>=5)])];data=d;draftGoal=d.goal||0;draftTalk=d.talk||0;draftTime=d.time??1;dayPlan(true);save();home()
 }catch{alert('进度码无效，请完整复制。')}}
 
@@ -1113,6 +1131,7 @@ function show(html,kind=''){
  }
  panel=group
  rawShow(html)
+ screenNav()
  box.insertAdjacentHTML('afterbegin','<button class="goBack" onclick="panelBack()">‹ 返回</button>')
  if(existing)locate(originY)
 }
@@ -1143,6 +1162,32 @@ function armBack(){
    }else if(lessonReturn&&!history.state?.liltLesson)restoreCourse(true)
  })
 }
+
+let selectedTab=0
+function switchScreen(i){
+  trail=[];panel='';selectedTab=i
+  if(i===0){visitHome();return}
+  const existed=box.open
+  if(existed)panel='switch'
+  ;[visitHome,review,openCatalog,profiles][i]()
+  trail=[]
+  box.scrollTop=0
+}
+function screenNav(){
+ const nav=document.querySelector('body > .dock').cloneNode(true)
+ for(const [i,b] of Array.from(nav.querySelectorAll('button')).entries()){
+   b.removeAttribute('onclick')
+   if(i===selectedTab)b.setAttribute('aria-current','page')
+   b.onclick=()=>switchScreen(i)
+ }
+ box.append(nav)
+}
+function initScreens(){
+ const nav=document.querySelector('body > .dock')
+ nav.querySelectorAll('button').forEach((b,i)=>{b.onclick=()=>switchScreen(i)})
+ box.addEventListener('close',()=>{if(!box.open)selectedTab=0})
+}
+initScreens()
 
 armBack();
 function boot(){
@@ -1215,7 +1260,7 @@ async function ready(){
      const ok=await new Promise(resolve=>{
        const pipe=new MessageChannel()
        const stop=setTimeout(()=>{pipe.port1.close();resolve(false)},350)
-       pipe.port1.onmessage=e=>{clearTimeout(stop);pipe.port1.close();resolve(e.data==='app2')}
+       pipe.port1.onmessage=e=>{clearTimeout(stop);pipe.port1.close();resolve(e.data==='app3')}
        sw.controller.postMessage('lilt-check',[pipe.port2])
      })
      if(ok)return
@@ -1230,11 +1275,11 @@ async function download(){
    await ready()
    const c=await caches.open('lilt-speed-v1')
    const shell=url('index.html')
-   async function hasHome(){const r=await c.match(shell);if(!r)return false;const h=await r.text();return h.includes('content="app2"')&&h.trim().endsWith('</html>')&&h.length>180000}
+   async function hasHome(){const r=await c.match(shell);if(!r)return false;const h=await r.text();return h.includes('content="app3"')&&h.trim().endsWith('</html>')&&h.length>180000}
    if(!await hasHome()){
      const page=await get('index.html')
      const text=await page.clone().text()
-     if(!text.includes('content="app2"')||!text.trim().endsWith('</html>')||text.length<180000)throw Error('shell')
+     if(!text.includes('content="app3"')||!text.trim().endsWith('</html>')||text.length<180000)throw Error('shell')
      await c.put(shell,page)
    }
    let i=0,full=false
