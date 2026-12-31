@@ -54,7 +54,6 @@ self.addEventListener('fetch',e=>{
     e.waitUntil(fresh.then(()=>null,()=>null))
     e.respondWith(read(shellKey).then(async saved=>{
       if(!saved)return fresh
-      if((await saved.clone().text()).includes('content="app4"')&&url.pathname.endsWith('/app.html'))return saved
       if(self.navigator?.onLine===false)return saved
       return Promise.race([fresh.then(r=>r.ok?r:saved,()=>saved),new Promise(resolve=>setTimeout(()=>resolve(saved),900))])
     }))
@@ -63,4 +62,4 @@ self.addEventListener('fetch',e=>{
  }
 })
 
-self.addEventListener('message',e=>{if(e.data==='lilt-check')e.ports[0]?.postMessage('app4')})
+self.addEventListener('message',e=>{if(e.data==='lilt-check')e.ports[0]?.postMessage('app5')})

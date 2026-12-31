@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="media1/mark.webp"><link rel="apple-touch-icon" href="lili180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#542593"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Lilt"><meta name="referrer" content="no-referrer"><meta name="lilt-build" content="app4"><title>Lilt · 每日英语</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="media1/mark.webp"><link rel="apple-touch-icon" href="lili180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#542593"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Lilt"><meta name="referrer" content="no-referrer"><meta name="lilt-build" content="app5"><title>Lilt · 每日英语</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fff9f2;color:#211846;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}body:after{content:"";position:fixed;inset:0;background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIj48ZmlsdGVyIGlkPSJuIj48ZmVUdXJidWxlbmNlIGJhc2VGcmVxdWVuY3k9Ii41NCIgbnVtT2N0YXZlcz0iMyIgc3RpdGNoVGlsZXM9InN0aXRjaCIvPjwvZmlsdGVyPjxwYXRoIGZpbHRlcj0idXJsKCNuKSIgb3BhY2l0eT0iLjg1IiBkPSJNMCAwaDE2MHYxNjBIMHoiLz48L3N2Zz4NCg==);opacity:.16;pointer-events:none;mix-blend-mode:multiply;z-index:4}
 header,main{width:min(1120px,92%);margin:auto}header,nav,.row,.actions{display:flex;align-items:center;justify-content:space-between;gap:12px}header{height:90px}
@@ -186,7 +186,7 @@ body.first.ready nav:not(.dock){display:none}body.first.ready .dock{display:flex
 #box[open]>.dock button{background:transparent;white-space:nowrap}
 #box[open]>.dock [aria-current]{background:#f9dcee}
 }
-</style><header><button class="logo" aria-label="Lilt · 认识莉莉，查看布贴" onclick="liliGuide()"><span class="lili pose0"></span>Lilt</button><nav><button onclick="visitHome()">今日学习</button><button onclick="openCatalog()">学习中心</button><button onclick="explore()">场景图鉴</button><button onclick="jump('library')">资料库</button><button onclick="exam()">选考指南</button></nav><button class="call" onclick="voice()"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M2 10v4m5-9v14M12 2v20m5-15v10m5-7v4"/></svg>语音对练</button></header><div id="packBar"><button id="lessonBack" onclick="restoreCourse()" hidden>‹ 返回</button><button id="wrongLink" onclick="mistakes()">错题本</button><button onclick="openPack()" id="packStatus">桌面与离线学习</button></div>
+[hidden]{display:none!important} #mic{min-height:46px} #play audio{margin:10px auto}</style><header><button class="logo" aria-label="Lilt · 认识莉莉，查看布贴" onclick="liliGuide()"><span class="lili pose0"></span>Lilt</button><nav><button onclick="visitHome()">今日学习</button><button onclick="openCatalog()">学习中心</button><button onclick="explore()">场景图鉴</button><button onclick="jump('library')">资料库</button><button onclick="exam()">选考指南</button></nav><button class="call" onclick="voice()"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M2 10v4m5-9v14M12 2v20m5-15v10m5-7v4"/></svg>语音对练</button></header><div id="packBar"><button id="lessonBack" onclick="restoreCourse()" hidden>‹ 返回</button><button id="wrongLink" onclick="mistakes()">错题本</button><button onclick="openPack()" id="packStatus">桌面与离线学习</button></div>
 <main id="app"><section class="safety"><h1>跟莉莉学英语</h1><h2>第一课 · 自我介绍</h2><p>Hello, my name is Alex.<br>你好，我叫 Alex。</p><p>I'm from China.<br>我来自中国。</p><p>Nice to meet you.<br>很高兴认识你。</p><hr><p>互动内容尚未加载，请使用 Safari 或 Chrome 打开当前网址，检查网络并允许网页运行脚本。</p></section></main><nav class="dock" aria-label="快捷学习"><button onclick="visitHome()"><span class="lili pose0"></span>今日</button><button onclick="review()"><svg viewBox="0 0 24 24"><path d="M4 4H20V20H4ZM4 10H20M11 10V20"/></svg>复习</button><button onclick="openCatalog()"><svg viewBox="0 0 24 24"><path d="M3 5Q7 3 12 6Q17 3 21 5V20Q17 18 12 21Q7 18 3 20ZM12 6V21"/></svg>课程</button><button onclick="profiles()"><svg viewBox="0 0 24 24"><path d="M5 6H20M5 12H20M5 18H20M2 6H2.1M2 12H2.1M2 18H2.1"/></svg>我的</button></nav><dialog id="box" onclose="if(!this.open)cleanup()"></dialog><script>
 const more=`电话预约;appointment|预约;book|预订;morning|早上;Friday|星期五;available|有空的;I'd like to book an appointment.|我想预约。;Is Friday morning available?|星期五早上有空吗？;See you on Friday.|星期五见。
 机场入境;passport|护照;visit|拜访;stay|停留;friend|朋友;month|月;Here's my passport.|这是我的护照。;I'm here to visit a friend.|我来探望一位朋友。;I'll stay for a month.|我会待一个月。
@@ -340,6 +340,7 @@ function scene(){
  acting=false;lineNo=0;roleTake=0
  show(`<small>第 ${ep+1} 集 · 双人对戏</small><h2>${scenes[ep][0]}</h2><p>选好角色就开演。莉莉读另一位的台词，蓝紫色卡片出现时轮到你。</p><div class="cast"><button class="go" onclick="beginRole(1)">我演 Sam<small>莉莉先说 · 你接话</small></button><button class="soft" onclick="beginRole(0)">我演 Jamie<small>你先说 · 莉莉回应</small></button></div><p class="small">跟着剧本练习。可以录下自己的声音回听，也可以直接说完后点「我说完了」。</p>`, 'casting')
 }
+function swapPart(){subs=0;beginRole(1-role)}
 function beginRole(r){role=r;lineNo=0;roleTake=0;acting=true;stage()}
 function stage(){
  const mine=lineNo%2===role,s=scenes[ep],names=['Jamie','Sam'],partner=names[1-role]
@@ -361,21 +362,17 @@ function roleVoice(rate){
  $('play')?.querySelector('audio')?.pause()
  const mine=role===lineNo%2, label=$('turnLabel'),turn=lineNo
  if(!mine)label.textContent='莉莉正在说 · '+(role?'Jamie':'Sam')
- sayLine(rate)
- function ended(){
+ playClip(scenes[ep][1+lineNo*2],rate,false,true,'',()=>{
   if(!mine&&label===$('turnLabel')&&turn===lineNo&&box.open)roleNext()
- }
- const a=audioTrack||utter
- if(a&&!mine)a.addEventListener(audioTrack?'ended':'end',ended,{once:true})
- if(!mine&&audioTrack)audioTrack.addEventListener('error',()=>{if(label===$('turnLabel'))label.textContent='可点重听，或手动继续';utter?.addEventListener('end',ended,{once:true})},{once:true})
+ })
 }
 function roleNext(){
- if(rec?.state==='recording'){record();return}
+ if(rec?.state==='recording')record()
  if(lineNo%2===role)roleTake|=1<<Math.floor(lineNo/2)
  if(lineNo<5){lineNo++;stage();return}
  acting=false
  data.episodes=[...new Set([...(data.episodes||[]),ep])];save()
- show(`<h2>这一集完成了</h2><p>你扮演了 ${role?'Sam':'Jamie'}，完成 ${[1,2,4].filter(i=>roleTake&i).length} 次接话。</p><p class="stamp">${scenes[ep][13]}</p><div class="actions"><button class="soft" onclick="subs=0;beginRole(1-role)">交换角色再演</button><button onclick="mistakes()">错题本</button><button class="go" onclick="studio()">选下一集</button></div>`,'stage')
+ show(`<h2>这一集完成了</h2><p>你扮演了 ${role?'Sam':'Jamie'}，完成 ${[1,2,4].filter(i=>roleTake&i).length} 次接话。</p><p class="stamp">${scenes[ep][13]}</p><div class="actions"><button class="soft" onclick="swapPart()">交换角色再演</button><button onclick="mistakes()">错题本</button><button class="go" onclick="studio()">选下一集</button></div>`,'stage')
 }
 
 function captions(){let s=scenes[ep];$('sub').innerHTML='<strong>'+(subs===2?'•••':s[1+lineNo*2])+'</strong><p>'+(subs===0?s[2+lineNo*2]:'')+'</p>';$('subtitle').textContent=['双语字幕','仅英文','隐藏字幕'][subs]+' ⟳'}
@@ -708,7 +705,7 @@ $('rabbit')?.classList.toggle('playing',playing)
 $('player')?.classList.toggle('playing',playing)
 if($('playKey')){$('playKey').textContent=playing?'Ⅱ':'▶';$('playKey').setAttribute('aria-label',playing?'暂停':'播放')}
 }
-function systemVoice(txt,rate=.82,player=false,us=false,after=""){
+function systemVoice(txt,rate=.82,player=false,us=false,after="",finished=null){
 stopVoice()
 if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return notice('当前预览无法朗读。请用 Safari 或 Chrome 打开网址，并检查英语语音。')
 let seq=voiceSeq,u=utter=new SpeechSynthesisUtterance(txt)
@@ -716,7 +713,7 @@ u.lang=us?'en-US':'en-GB';u.rate=rate
 let voices=speechSynthesis.getVoices?.()||[],v=voices.find(x=>x.lang===u.lang&&x.localService)||voices.find(x=>/^en[-_]/.test(x.lang)&&x.localService)
 if(v){u.voice=v;u.lang=v.lang}
 u.onstart=()=>{if(seq===voiceSeq&&player)playState(true)}
-u.onend=()=>{if(seq!==voiceSeq)return;utter=null;playState(false);if(after)return playClip(after,.86);if(player&&looping&&!box.open)replayTimer=setTimeout(()=>lineAt(0),1050)}
+u.onend=()=>{if(seq!==voiceSeq)return;utter=null;playState(false);if(after)return playClip(after,.86);if(finished)return finished();if(player&&looping&&!box.open)replayTimer=setTimeout(()=>lineAt(0),1050)}
 u.onerror=e=>{if(seq===voiceSeq){playState(false);utter=null;if(!['interrupted','canceled'].includes(e.error))notice('朗读未成功，请检查设备英语语音、音量和浏览器权限。')}}
 try{speechSynthesis.resume();speechSynthesis.speak(u)}catch{notice('无法播放。请用系统浏览器打开并启用英语语音。')}
 }
@@ -772,7 +769,7 @@ b.onpointerup=()=>{rubbing=false;if(dist>2)unwrap(b)}
 b.onpointercancel=()=>{rubbing=false}
 }
 function unwrap(b){if(b.classList.contains('opened'))return;b.classList.add('opened');b.setAttribute('aria-label',b.firstElementChild.textContent);celebrate(b)}
-function threadProgress(){
+function threadProgress(){if(box.querySelector("#packPane"))return;
 let p=box.querySelector('progress')
 if(!p)return
 let n=p.max||1
@@ -818,16 +815,72 @@ function has(i,d=data.day){return data.done.includes(d*8+i)}
 function count(a=0,b=8,d=data.day){return Array.from({length:b-a},(_,j)=>has(a+j,d)).filter(Boolean).length}
 function home(){if(box.open){box.close();locate(originY)}}
 function choose(i){visitLesson(i)}
-function cleanup(){clearClip();session++;stopVoice();if(rec?.state==='recording')rec.stop();stream?.getTracks().forEach(t=>t.stop());if(url)URL.revokeObjectURL(url);url=null}
+
 function rawShow(html){cleanup();box.innerHTML='<button class="close" aria-label="关闭" onclick="box.close()">×</button>'+html;if(!box.open)box.showModal();box.scrollTop=0;threadProgress();rubSetup();welcomeLili();if(html.includes('本课完成！')&&box.querySelector){let h=box.querySelector('h2');h.className='stamp';celebrate(h)}}
 function start(){let i=Array.from({length:8},(_,j)=>j).find(j=>!has(j));study(i??0,true)}
-const recordUI='<div class="actions"><button class="soft" id="mic" onclick="record()">录音跟读</button></div><div id="play"></div>'
+let recTimer,recLimit
+function releaseInput(){
+ clearTimeout(recLimit);clearInterval(recTimer)
+ stream?.getTracks().forEach(t=>t.stop());stream=null
+}
+function dropTake(){
+ $('play')?.querySelector('audio')?.pause()
+ if(url)URL.revokeObjectURL(url)
+ url=null
+}
+function cleanup(){
+ clearClip();session++;stopVoice()
+ if(rec?.state==='recording')rec.stop()
+ rec=null;releaseInput();dropTake()
+}
+const recordUI='<div class="actions"><button class="soft" id="mic" onclick="record()">录音跟读</button></div><div id="play" aria-live="polite"></div>'
 async function record(){
-if(rec?.state==='recording'){rec.stop();stream.getTracks().forEach(t=>t.stop());$('mic').textContent='重新录音';return}
-stopVoice();$('clip')?.pause();let k=session;$('mic').disabled=true
-try{let s=await navigator.mediaDevices.getUserMedia({audio:true});if(session!==k){s.getTracks().forEach(t=>t.stop());return}
-stream=s;let chunks=[],r=rec=new MediaRecorder(s);r.ondataavailable=e=>chunks.push(e.data);r.onstop=()=>{if(session!==k)return;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(new Blob(chunks,{type:r.mimeType}));$('play').innerHTML='<audio controls src="'+url+'"></audio>'};r.start();$('mic').textContent='停止并回听';$('play').innerHTML='';setTimeout(()=>{if(rec===r&&r.state==='recording'&&session===k)record()},60000)
-}catch{stream?.getTracks().forEach(t=>t.stop());if(k===session)$('play').textContent='未能录音。请用系统浏览器打开并允许麦克风，或直接出声跟读。'}finally{if(k===session)$('mic').disabled=false}}
+ const mic=$('mic'),out=$('play'),k=session
+ if(!mic||!out||mic.disabled)return
+ if(rec?.state==='recording'){
+   mic.disabled=true;mic.textContent='正在保存…';rec.stop();releaseInput();return
+ }
+ stopVoice();$('clip')?.pause();dropTake();out.textContent='请允许使用麦克风，录音仅在本机回听。'
+ mic.disabled=true
+ try{
+   if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw Error('unsupported')
+   const s=await navigator.mediaDevices.getUserMedia({audio:true})
+   if(session!==k||mic!==$('mic')||!box.open||document.hidden){s.getTracks().forEach(t=>t.stop());mic.disabled=false;out.textContent='录音没有开始，请重新点击。';return}
+   stream=s
+   const chunks=[],r=rec=new MediaRecorder(s)
+   r.ondataavailable=e=>{if(e.data&&e.data.size!==0)chunks.push(e.data)}
+   r.onstop=()=>{
+    if(k!==session||r!==rec)return
+    releaseInput();rec=null;mic.disabled=false;mic.textContent='重新录音'
+    if(!chunks.length){out.textContent='没有录到声音，请重新录制。';return}
+    const take=new Blob(chunks,{type:r.mimeType||chunks[0].type||'audio/mp4'})
+    url=URL.createObjectURL(take)
+    out.innerHTML='<small>我的录音 · 点播放回听</small><audio controls playsinline style="display:block;width:100%" preload="metadata"></audio>'
+    const player=out.querySelector('audio')
+    player.onplay=()=>{stopVoice();$('clip')?.pause()}
+    player.onerror=()=>{out.textContent='无法回放，请重新录制。'}
+    player.src=url
+   }
+   r.onerror=()=>{if(k===session&&rec===r){rec=null;releaseInput();out.textContent='录音中断，请重新录制。';mic.disabled=false;mic.textContent='重新录音'}}
+   r.start();mic.disabled=false
+   const start=Date.now()
+   function tick(){mic.textContent='停止并回听 · '+Math.floor((Date.now()-start)/1000)+' 秒'}
+   tick();recTimer=setInterval(tick,500)
+   out.textContent=$('advanceRole')?'录音中 · 点「停止并回听」检查录音，或点「我说完了」直接接下一句。':'录音中 · 最长 60 秒，离开本页后不会保留。'
+   recLimit=setTimeout(()=>{if(rec===r&&r.state==='recording'&&session===k)record()},60000)
+ }catch(e){
+   if(k!==session)return
+   releaseInput();rec=null;mic.disabled=false;mic.textContent='重试录音'
+   out.textContent=e.message==='unsupported'?'未能录音。请用 Safari 或 Chrome 打开 HTTPS 网址。':e.name==='NotFoundError'?'未找到麦克风，请连接后重试。':'未能录音。请在系统和浏览器中允许麦克风，或直接出声跟读。'
+ }
+}
+function suspendInput(){
+ if(rec?.state==='recording')record()
+ $('play')?.querySelector('audio')?.pause()
+}
+window.addEventListener('pagehide',suspendInput)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)suspendInput()})
+
 function study(i,all=false){
 let [en,cn]=lessons[data.day][i+1].split('|'),word=i<5
 show(`<small>第 ${data.day+1} 课 · ${lessons[data.day][0]}</small><h2>${word?'背单词':'练口语'}　${word?i+1:i-4} / ${word?5:3}</h2><progress value="${word?i+1:i-4}" max="${word?5:3}"></progress>
@@ -936,10 +989,12 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 
 let audioTrack
-function playClip(txt,rate=.82,player=false,us=false,after=''){
+function playClip(txt,rate=.82,player=false,us=false,after='',finished=null){
+ if(rec?.state==='recording')return notice('请先停止录音，再播放示范。')
+ $('play')?.querySelector('audio')?.pause()
  stopVoice()
  const id=voiceFiles.get(txt)
- if(id==null||typeof Audio==='undefined')return systemVoice(txt,rate,player,us,after)
+ if(id==null||typeof Audio==='undefined')return systemVoice(txt,rate,player,us,after,finished)
  let seq=voiceSeq,a=audioTrack=new Audio(),timer,attempt=0
  a.preload='auto';a.preservesPitch=true
  function current(){return seq===voiceSeq&&audioTrack===a}
@@ -949,7 +1004,7 @@ function playClip(txt,rate=.82,player=false,us=false,after=''){
    function fallback(){
      if(!current()||ticket!==attempt)return
      clearTimeout(timer);attempt++
-     systemVoice(line,speedHere,player,us,after)
+     systemVoice(line,speedHere,player,us,after,finished)
    }
    a.onplaying=()=>{clearTimeout(timer);if(current()&&player)playState(true)}
    a.onpause=()=>{if(current()&&player)playState(false)}
@@ -959,6 +1014,7 @@ function playClip(txt,rate=.82,player=false,us=false,after=''){
      if(!current())return
      if(after){let s=after;after='';begin(s,.86);return}
      audioTrack=null;playState(false)
+     if(finished)return finished()
      if(player&&looping&&!box.open)replayTimer=setTimeout(()=>lineAt(0),1050)
    }
    const audioId=voiceFiles.get(line)
@@ -1267,7 +1323,7 @@ async function ready(){
      const ok=await new Promise(resolve=>{
        const pipe=new MessageChannel()
        const stop=setTimeout(()=>{pipe.port1.close();resolve(false)},350)
-       pipe.port1.onmessage=e=>{clearTimeout(stop);pipe.port1.close();resolve(e.data==='app4')}
+       pipe.port1.onmessage=e=>{clearTimeout(stop);pipe.port1.close();resolve(e.data==='app5')}
        sw.controller.postMessage('lilt-check',[pipe.port2])
      })
      if(ok)return
@@ -1282,11 +1338,11 @@ async function download(){
    await ready()
    const c=await caches.open('lilt-speed-v1')
    const shell=url('index.html')
-   async function hasHome(){const r=await c.match(shell);if(!r)return false;const h=await r.text();return h.includes('content="app4"')&&h.trim().endsWith('</html>')&&h.length>180000}
+   async function hasHome(){const r=await c.match(shell);if(!r)return false;const h=await r.text();return h.includes('content="app5"')&&h.trim().endsWith('</html>')&&h.length>180000}
    if(!await hasHome()){
      const page=await get('index.html')
      const text=await page.clone().text()
-     if(!text.includes('content="app4"')||!text.trim().endsWith('</html>')||text.length<180000)throw Error('shell')
+     if(!text.includes('content="app5"')||!text.trim().endsWith('</html>')||text.length<180000)throw Error('shell')
      await c.put(shell,page)
    }
    let i=0,full=false
@@ -1317,7 +1373,7 @@ async function download(){
  }finally{busy=false;update()}
 }
 update()
-if(!getStore(key)&&!location.hash&&!el('box').open)window.openPack()
+if(!getStore(key)&&!location.hash&&!(getStore('liltPack1')==='yes'&&!navigator.onLine)&&!el('box').open)window.openPack()
 else if(getStore('liltPack1')==='yes'&&supported){
  caches.open('lilt-speed-v1').then(c=>c.keys()).then(list=>{
    if(busy||checked)return
